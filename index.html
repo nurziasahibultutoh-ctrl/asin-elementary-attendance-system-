@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asin Elementary Attendance</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h2>Asin Elementary School</h2>
+    <p>Daily Pupil's Attendance Monitoring System</p>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h2>Attendance Dashboard</h2>
+        <p>Manage and monitor pupil attendance.</p>
+      </div>
+      <button onclick="logout()" class="logout">Logout</button>
+    </section>
+
+    <section class="summary">
+      <div class="stat">
+        <h3 id="totalPupils">0</h3>
+        <p>Total Pupils</p>
+      </div>
+      <div class="stat">
+        <h3 id="presentCount">0</h3>
+        <p>Present</p>
+      </div>
+      <div class="stat">
+        <h3 id="absentCount">0</h3>
+        <p>Absent</p>
+      </div>
+      <div class="stat">
+        <h3 id="lateCount">0</h3>
+        <p>Late</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Add New Pupil</h3>
+      <form id="pupilForm">
+        <input id="pupilName" placeholder="Pupil's Full Name" required>
+        <input id="grade" placeholder="Grade Level" required>
+        <input id="section" placeholder="Section" required>
+        <button type="submit">Add Pupil</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h3>Daily Attendance</h3>
+      <label for="attendanceDate">Select Date:</label>
+      <input type="date" id="attendanceDate">
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pupil Name</th>
+              <th>Grade</th>
+              <th>Section</th>
+              <th>Attendance</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTable"></tbody>
+        </table>
+      </div>
+      <button onclick="saveAttendance()">Save Attendance</button>
+    </section>
+
+    <section class="panel">
+      <h3>Attendance Records</h3>
+      <button onclick="exportReport()">Download CSV Report</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Pupil Name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
